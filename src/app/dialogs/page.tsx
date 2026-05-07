@@ -1,5 +1,5 @@
 "use client"
-import {Button, Dialog, Flex, Inset, Table, Text , Badge} from "@radix-ui/themes";
+import {Button, Dialog, Flex, Inset, Table, Text, Badge} from "@radix-ui/themes";
 import {useState} from "react";
 import {Student} from "@/entities/student";
 import {Employee} from "@/entities/employee";
@@ -31,6 +31,70 @@ export default function Home() {
             state: true
         }
     ]);
+    const [studentsSet] = useState<{ id: number, students: Student[] }[]>([
+        {
+            id: 1, students: [
+                {
+                    id: 100,
+                    fullname: "alex slider",
+                    email: "alex@hotmail.com",
+                    password: "asd5423-sa*sa",
+                    age: 25,
+                    state: false
+                },
+                {
+                    id: 101,
+                    fullname: "ken ryder",
+                    email: "ken@hotmail.com",
+                    password: "acc1423-sa*sa",
+                    age: 23,
+                    state: true
+                },
+            ]
+        },
+        {
+            id: 2, students: [
+                {
+                    id: 200,
+                    fullname: "alex slider",
+                    email: "alex@hotmail.com",
+                    password: "asd5423-sa*sa",
+                    age: 25,
+                    state: false
+                },
+                {
+                    id: 201,
+                    fullname: "ken ryder",
+                    email: "ken@hotmail.com",
+                    password: "acc1423-sa*sa",
+                    age: 23,
+                    state: true
+                },
+            ]
+        },
+        {
+            id: 3, students: [
+                {
+                    id: 300,
+                    fullname: "alex slider",
+                    email: "alex@hotmail.com",
+                    password: "asd5423-sa*sa",
+                    age: 25,
+                    state: false
+                },
+                {
+                    id: 301,
+                    fullname: "ken ryder",
+                    email: "ken@hotmail.com",
+                    password: "acc1423-sa*sa",
+                    age: 23,
+                    state: true
+                },
+            ]
+        }
+    ]);
+    const [studentsSetById,setStudentsSetById] = useState<{ id: number, students: Student[] }>();
+
     const [employees] = useState<Employee[]>([
         {
             id: 101,
@@ -71,6 +135,14 @@ export default function Home() {
     const columnsNameEmployee = () => {
         return Object.keys(employees[0])
     }
+    const handleSetStudentsById = (id : number) => {
+        studentsSet.map((studentSet) => {
+            if (studentSet.id === id) {
+                setStudentsSetById({id : id,students : studentSet.students})
+            }
+        })
+    }
+
     return (
         <div className={"container mx-auto mt-2"}>
             <Flex gap="5" align="center">
@@ -78,8 +150,7 @@ export default function Home() {
                     <Dialog.Trigger>
                         <Button variant="soft">Button Dialog 1 Size 1</Button>
                     </Dialog.Trigger>
-                    <Dialog.Content size="1"
-                                    maxWidth="300px"> {/* after  Dialog.Trigger -> Button clicked Dialog.Content will show */}
+                    <Dialog.Content size="1" maxWidth="300px"> {/* after  Dialog.Trigger -> Button clicked Dialog.Content will show */}
                         <Dialog.Title>Dialog of Button 1</Dialog.Title>
                         <Text as="p" trim="both" size="1">
                             The quick brown fox jumps over the lazy dog.
@@ -154,7 +225,8 @@ export default function Home() {
                         <Dialog.Trigger>
                             <Button variant="soft">Button Dialog 4 Show Students Table</Button>
                         </Dialog.Trigger>
-                        <Dialog.Content size="1" maxWidth="700px"> {/* after  Dialog.Trigger -> Button clicked Dialog.Content will show */}
+                        <Dialog.Content size="1"
+                                        maxWidth="700px"> {/* after  Dialog.Trigger -> Button clicked Dialog.Content will show */}
                             <Dialog.Title>Students Table</Dialog.Title>
                             <Dialog.Description>Total Records is {students.length}</Dialog.Description>
                             <Inset side="x" my="5">
@@ -162,14 +234,14 @@ export default function Home() {
                                     <Table.Header>
                                         <Table.Row>
                                             {columnsNameStudent().map((columnName, index) => (
-                                                <Table.ColumnHeaderCell key={index}>{columnName}</Table.ColumnHeaderCell>
+                                                <Table.ColumnHeaderCell
+                                                    key={index}>{columnName}</Table.ColumnHeaderCell>
                                             ))}
                                         </Table.Row>
                                     </Table.Header>
                                     <Table.Body>
                                         {students.map((student, index) => (
                                             <Table.Row key={index}>
-                                                {/*<Table.RowHeaderCell>Danilo Sousa</Table.RowHeaderCell>*/}
                                                 <Table.Cell>{student.id}</Table.Cell>
                                                 <Table.Cell>{student.fullname}</Table.Cell>
                                                 <Table.Cell>{student.email}</Table.Cell>
@@ -190,13 +262,58 @@ export default function Home() {
                 </Flex>
             }
             {
+                studentsSetById && studentsSetById.students.length > 0 &&
+                <Flex gap="5" align="center" className={"mt-2"}>
+                    <Dialog.Root>
+                        <Dialog.Trigger>
+                            <Button variant="surface" color="crimson" onClick={() => handleSetStudentsById(2)}>Button Dialog 4.1 Show Students Set Table</Button>
+                        </Dialog.Trigger>
+                        <Dialog.Content size="1" maxWidth="700px"> {/* after  Dialog.Trigger -> Button clicked Dialog.Content will show */}
+                            <Dialog.Title>Students Set Id {studentsSetById.id} Table</Dialog.Title>
+                            <Dialog.Description>Total Records is {studentsSetById?.students.length}</Dialog.Description>
+                            <Inset side="x" my="5">
+                                <Table.Root className="pl-4 pr-4">
+                                    <Table.Header>
+                                        <Table.Row>
+                                            {columnsNameStudent().map((columnName, index) => (
+                                                <Table.ColumnHeaderCell
+                                                    key={index}>{columnName}</Table.ColumnHeaderCell>
+                                            ))}
+                                        </Table.Row>
+                                    </Table.Header>
+                                    <Table.Body>
+                                        {studentsSetById?.students.map((student, index) => (
+                                            <Table.Row key={index}>
+                                                {/*<Table.RowHeaderCell>Danilo Sousa</Table.RowHeaderCell>*/}
+                                                <Table.Cell>{student.id}</Table.Cell>
+                                                <Table.Cell>{student.fullname}</Table.Cell>
+                                                <Table.Cell>{student.email}</Table.Cell>
+                                                <Table.Cell>{student.password}</Table.Cell>
+                                                <Table.Cell>{student.age}</Table.Cell>
+                                                <Table.Cell>
+                                                    <Badge color={student.state ? "jade" : "red"} variant="soft"
+                                                           radius="full">
+                                                        {student.state ? "Authorized" : "Unauthorized"}
+                                                    </Badge>
+                                                </Table.Cell>
+                                            </Table.Row>
+                                        ))}
+                                    </Table.Body>
+                                </Table.Root>
+                            </Inset>
+                        </Dialog.Content>
+                    </Dialog.Root>
+                </Flex>
+            }
+            {
                 employees.length > 0 &&
                 <Flex gap="5" align="center" className={"mt-2"}>
                     <Dialog.Root>
                         <Dialog.Trigger>
                             <Button variant="surface" color="gold">Button Dialog 5 Show Employee Table</Button>
                         </Dialog.Trigger>
-                        <Dialog.Content size="1" maxWidth="700px"> {/* after  Dialog.Trigger -> Button clicked Dialog.Content will show */}
+                        <Dialog.Content size="1"
+                                        maxWidth="700px"> {/* after  Dialog.Trigger -> Button clicked Dialog.Content will show */}
                             <Dialog.Title>Employees Table</Dialog.Title>
                             <Dialog.Description>Total Records is {employees.length}</Dialog.Description>
                             <Inset side="x" my="5">
@@ -204,7 +321,8 @@ export default function Home() {
                                     <Table.Header>
                                         <Table.Row>
                                             {columnsNameEmployee().map((columnName, index) => (
-                                                <Table.ColumnHeaderCell key={index}>{columnName}</Table.ColumnHeaderCell>
+                                                <Table.ColumnHeaderCell
+                                                    key={index}>{columnName}</Table.ColumnHeaderCell>
                                             ))}
                                         </Table.Row>
                                     </Table.Header>
@@ -218,7 +336,8 @@ export default function Home() {
                                                 <Table.Cell>{employee.password}</Table.Cell>
                                                 <Table.Cell>{employee.age}</Table.Cell>
                                                 <Table.Cell>
-                                                    <Badge color={employee.state ? "jade" : "red"} variant="soft" radius="full">
+                                                    <Badge color={employee.state ? "jade" : "red"} variant="soft"
+                                                           radius="full">
                                                         {employee.state ? "Authorized" : "Unauthorized"}
                                                     </Badge>
                                                 </Table.Cell>

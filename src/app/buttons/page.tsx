@@ -1,6 +1,14 @@
 "use client" // if you want to use events of button , have to use on client side
-import {Button, Flex, Spinner} from "@radix-ui/themes";
+import {Button, Flex, IconButton, Spinner} from "@radix-ui/themes";
 import {useEffect, useState} from "react";
+import {
+    BoxIcon,
+    CardStackPlusIcon,
+    CropIcon,
+    HobbyKnifeIcon,
+    MagnifyingGlassIcon, SpeakerQuietIcon, SwitchIcon, TrackPreviousIcon, WidthIcon,
+    ZoomOutIcon
+} from "@radix-ui/react-icons";
 
 export default function Home() {
     const [loading, setLoading] = useState(true);
@@ -79,6 +87,43 @@ export default function Home() {
                     </Spinner>
                     Botton 19 loading by spinner as dynamic
                 </Button>
+            </Flex>
+            <Flex direction="column" gap="3">
+                <Flex gap="5" align="center" className={"mt-2"}>
+                    <IconButton color="gray" variant="classic">
+                        {/* install first , npm i @radix-ui/react-icons */}
+                        <MagnifyingGlassIcon width="18" height="18" />
+                    </IconButton>
+                    <IconButton color="gray" variant="solid">
+                        <HobbyKnifeIcon width="18" height="18" />
+                    </IconButton>
+                    <IconButton color="gray" variant="soft">
+                        <BoxIcon width="18" height="18" />
+                    </IconButton>
+                    <IconButton color="gray" variant="surface">
+                        <CardStackPlusIcon width="18" height="18" />
+                    </IconButton>
+                    <IconButton color="gray" variant="outline">
+                        <CropIcon width="18" height="18" />
+                    </IconButton>
+                </Flex>
+                <Flex gap="5" align="center" className={"mt-2"}>
+                    <IconButton color="gray" variant="classic" highContrast>
+                        <SpeakerQuietIcon width="18" height="18" />
+                    </IconButton>
+                    <IconButton color="gray" variant="solid" highContrast>
+                        <SwitchIcon width="18" height="18" />
+                    </IconButton>
+                    <IconButton color="gray" variant="soft" highContrast>
+                        <TrackPreviousIcon width="18" height="18" />
+                    </IconButton>
+                    <IconButton color="gray" variant="surface" highContrast>
+                        <WidthIcon width="18" height="18" />
+                    </IconButton>
+                    <IconButton color="gray" variant="outline" highContrast>
+                        <ZoomOutIcon width="18" height="18" />
+                    </IconButton>
+                </Flex>
             </Flex>
         </div>
     )

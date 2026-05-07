@@ -19,6 +19,9 @@ export function MenubarComponent (){
                 {label : 'checkbox components' , to : '/checkboxes'},
                 {label : 'data list components' , to : '/datalists'},
                 {label : 'dialog components' , to : '/dialogs'},
+                {label : 'dropdown menu components' , to : '/dropdownmenus'},
+                {label : 'hover card components' , to : '/hovercards'},
+                {label : 'radio components' , to : '/radios'},
             ]
         },
     ]
