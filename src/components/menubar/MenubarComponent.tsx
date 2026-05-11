@@ -22,6 +22,10 @@ export function MenubarComponent (){
                 {label : 'dropdown menu components' , to : '/dropdownmenus'},
                 {label : 'hover card components' , to : '/hovercards'},
                 {label : 'radio components' , to : '/radios'},
+                {label : 'select components' , to : '/selects'},
+                {label : 'spinner components' , to : '/spinners'},
+                {label : 'table components' , to : '/tables'},
+                {label : 'tab components' , to : '/tabs'},
             ]
         },
     ]
