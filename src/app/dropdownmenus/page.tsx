@@ -2,7 +2,7 @@
 import {Button, DropdownMenu, Flex, Grid} from "@radix-ui/themes";
 import {useState} from "react";
 
-export default function Home() {
+export default function Home() : JSX.Element {
     const [dropdownMenu2, setDropdownMenu2] = useState<{ label: string, shortcut: string, isSeparator: boolean}[]>([
         {
             label: "Edit",

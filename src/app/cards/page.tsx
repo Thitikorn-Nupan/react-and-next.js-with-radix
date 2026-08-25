@@ -1,6 +1,6 @@
 import {Avatar, Box, Card, Flex, Text} from "@radix-ui/themes";
 
-export default function Home() {
+export default function Home() : JSX.Element {
     return (
         <div className={"container mx-auto mt-2"}>
             <Box maxWidth="240px">

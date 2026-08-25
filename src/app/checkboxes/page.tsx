@@ -2,18 +2,20 @@
 import {Box, Checkbox, CheckboxCards, CheckboxGroup, Flex ,Text} from "@radix-ui/themes";
 import {useState} from "react";
 
-export default function Home() {
+export default function Home(): JSX.Element {
     const [state, setState] = useState<boolean>(false);
+
     const handleCheckbox1OnClick = () => {
         console.log('Checkbox 1 OnClick');
     }
-    const handleCheckbox2OnClick = (event : any) => {
+    const handleCheckbox2OnClick = (event : any) : void => {
         console.log('Checkbox 2 onCheckedChange' ,event);
         setState(event);
     }
-    const handleCheckboxGroup1OnValueChange = (values: string[]) => {
+    const handleCheckboxGroup1OnValueChange = (values: string[]) : void => {
         console.log('Checkbox Group 1 OnClick and checkbox values ', values); // ['3', '1'] , ...
     }
+
     return (
         <div className={"container mx-auto mt-2"}>
             <Flex align="center" gap="5">

@@ -1,6 +1,6 @@
-import {Badge,Flex,} from "@radix-ui/themes";
+import {Badge,Flex} from "@radix-ui/themes";
 
-export default function Home() {
+export default function Home() : JSX.Element {
   return (
       <div className={"container mx-auto mt-2"}>
           <Flex gap="5" align="center" >

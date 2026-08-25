@@ -4,7 +4,7 @@ import {useState} from "react";
 import {Student} from "@/entities/student";
 import {Employee} from "@/entities/employee";
 
-export default function Home() {
+export default function Home() : JSX.Element {
     const [students] = useState<Student[]>([
         {
             id: 1,
@@ -129,13 +129,14 @@ export default function Home() {
             state: true
         }
     ]);
-    const columnsNameStudent = () => {
+
+    const columnsNameStudent = () : string[] => {
         return Object.keys(students[0])
     }
-    const columnsNameEmployee = () => {
+    const columnsNameEmployee = () : string[] => {
         return Object.keys(employees[0])
     }
-    const handleSetStudentsById = (id : number) => {
+    const handleSetStudentsById = (id : number) : void => {
         studentsSet.map((studentSet) => {
             if (studentSet.id === id) {
                 setStudentsSetById({id : id,students : studentSet.students})

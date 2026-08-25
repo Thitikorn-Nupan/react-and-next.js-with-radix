@@ -1,11 +1,11 @@
 "use client"
 import {Badge, Card, Code, DataList, Flex} from "@radix-ui/themes";
 import Link from "next/link";
-import { useState} from "react";
+import {useState} from "react";
 import {Student} from "@/entities/student";
 import {Employee} from "@/entities/employee";
 
-export default function Home() {
+export default function Home(): JSX.Element {
     const [students] = useState<Student[]>([
         {
             id: 1,
@@ -134,7 +134,6 @@ export default function Home() {
                     </DataList.Root>
                 </Card>
             )))}
-
         </div>
     )
 }

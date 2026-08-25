@@ -4,9 +4,9 @@ import Link from "next/link";
 import {Button} from "@radix-ui/themes";
 import {useState} from "react";
 
-export default function Home() {
+export default function Home() : JSX.Element {
     const [size, setSize] = useState<number>(1);
-    const convertNumberToFormat = (value: number) => {
+    const convertNumberToFormat = (value: number) : "1"| "2"| "3"| "4" | undefined  => {
         switch (value) {
             case 1:
                return  "1"

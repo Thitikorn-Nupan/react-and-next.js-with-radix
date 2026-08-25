@@ -10,20 +10,20 @@ import {
     ZoomOutIcon
 } from "@radix-ui/react-icons";
 
-export default function Home() {
+export default function Home() : JSX.Element {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         setTimeout(() => setLoading(false), 1000);
     },[loading])
 
-    const handleButton1OnClick = () => {
+    const handleButton1OnClick = ()  : void => {
         console.log('Button 1 OnClick');
     }
-    const handleButton2OnClick = () => {
+    const handleButton2OnClick = (): void => {
         console.log('Button 2 OnClick');
     }
-    const handleButton3OnClick = () => {
+    const handleButton3OnClick = () : void => {
         console.log('Button 3 OnClick');
     }
 
